@@ -49,7 +49,7 @@
 
     <h2>Solicitudes de soporte</h2>
 
-    @if(session('success'))
+    @if (session('success'))
         <div class="success">
             {{ session('success') }}
         </div>
@@ -71,23 +71,27 @@
                 Todos
             </option>
 
-            <option value="pending">
+            <<option value="pending" {{ request('status') == 'pending' ? 'selected' : '' }}>
                 Pendiente
-            </option>
+                </option>
 
-            <option value="in_progress">
-                En progreso
-            </option>
+                <option value="in_progress" {{ request('status') == 'in_progress' ? 'selected' : '' }}>
+                    En progreso
+                </option>
 
-            <option value="resolved">
-                Resuelta
-            </option>
+                <option value="resolved" {{ request('status') == 'resolved' ? 'selected' : '' }}>
+                    Resuelta
+                </option>
 
         </select>
 
         <button type="submit">
             Filtrar
         </button>
+        
+        <a href="{{ route('requests.index') }}">
+            Limpiar filtro
+        </a>
 
     </form>
 
@@ -111,7 +115,6 @@
         <tbody>
 
             @forelse($supportRequests as $supportRequest)
-
                 <tr>
 
                     <td>
@@ -141,11 +144,8 @@
                         </a>
 
 
-                        <form
-                            action="{{ route('requests.destroy', $supportRequest) }}"
-                            method="POST"
-                            style="display:inline;"
-                        >
+                        <form action="{{ route('requests.destroy', $supportRequest) }}" method="POST"
+                            style="display:inline;">
 
                             @csrf
                             @method('DELETE')
@@ -167,7 +167,6 @@
                         No hay solicitudes registradas.
                     </td>
                 </tr>
-
             @endforelse
 
         </tbody>
